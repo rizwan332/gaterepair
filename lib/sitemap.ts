@@ -220,14 +220,39 @@ export const SECTIONS: SitemapSection[] = [
         changeFrequency: 'monthly' as const,
         priority: 0.8,
       })),
-      // Only the ones that answer for themselves: a page whose canonical points
-      // at another page has no business being submitted as its own URL.
+      // The ones that answer for themselves.
       ...serviceCityPages
         .filter((p) => serviceCityCanonical(p) === serviceCityPath(p))
         .map((p) => ({
           url: `${BASE}${serviceCityPath(p)}`,
           changeFrequency: 'monthly' as const,
           priority: 0.8,
+        })),
+      // shortcut: the 40 deferring pages are listed here against Google's own
+      // advice, purely to get them crawled. Delete this block once they have
+      // consolidated — reverting is deleting it, nothing else.
+      //
+      // Excluding them on 21 Nov was right in principle: a page whose canonical
+      // points elsewhere has no business being submitted as its own URL. The
+      // side effect was that nothing was left telling Google to revisit them.
+      // Measured 2 Dec through the URL Inspection API: 0 of 20 crawled since the
+      // canonical shipped, 15 last crawled 3 Nov, and Google still naming each
+      // page its own canonical. A canonical cannot consolidate a page Google
+      // does not fetch, these pages carry no internal links any more, and their
+      // crawl cadence was roughly monthly. A sitemap entry is the only standing
+      // invitation available; Request Indexing is one-shot and had not landed.
+      //
+      // The cost, stated plainly: sitemap inclusion is itself a weak
+      // canonicalisation hint, so these entries argue faintly for the wrong
+      // page. rel=canonical is far stronger and should win, and GSC will report
+      // them as "Alternate page with proper canonical tag", which is benign.
+      // priority 0.1 keeps the request as quiet as a request can be.
+      ...serviceCityPages
+        .filter((p) => serviceCityCanonical(p) !== serviceCityPath(p))
+        .map((p) => ({
+          url: `${BASE}${serviceCityPath(p)}`,
+          changeFrequency: 'weekly' as const,
+          priority: 0.1,
         })),
     ],
   },
