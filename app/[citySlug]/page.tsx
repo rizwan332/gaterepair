@@ -427,12 +427,21 @@ export default async function CityPage({ params }: { params: Promise<{ citySlug:
           {/* Each card says what the service actually covers. A bare list of
               names told a visitor with a sliding gate off its track nothing
               about which one was theirs. */}
+          {/* This paragraph used to repeat the bare service phrases — "electric
+              gate repair", "gate motor repair", "commercial gate repair" — and it
+              renders on all 200 city pages, so every one of them became a
+              candidate for the un-citied query. Google duly answered "electric
+              gate repair" with /gate-repair-grand-prairie-tx at 3.2 and left
+              /services/electric-gate-repair, which exists for that exact search,
+              out of the results entirely (GSC, 21–30 Nov 2026). The citied forms
+              stay — in the heading above, the chips below and the combo pages —
+              because those are this page's own terms. The bare phrase belongs to
+              the service page each card already links to. */}
           <p className="prose-measure mb-7 leading-relaxed text-ink-700">
             We are an automatic gate repair company with technicians working across {city.name} and{' '}
-            {city.county}: electric and driveway gate repair, sliding and swing gates, gate opener and gate
-            motor repair, emergency call-outs, and commercial gate repair for HOA and business entrances. The
-            gate repair technician who diagnoses the fault carries the parts to fix most of them on the first
-            visit.
+            {city.county}: electric and driveway gates, sliding and swing gates, openers and motors,
+            emergency call-outs, and commercial entrances for HOA and business properties. The gate repair
+            technician who diagnoses the fault carries the parts to fix most of them on the first visit.
           </p>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((s) => (
