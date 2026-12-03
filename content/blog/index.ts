@@ -15,6 +15,21 @@ import { solarGateOpenerWinter } from './posts/solar-gate-opener-winter'
 import { gateRepairMisdiagnosis } from './posts/gate-repair-misdiagnosis'
 import { highTrafficGateOperator } from './posts/high-traffic-gate-operator'
 
+import { gateOpenerSlowInColdWeather } from './posts/gate-opener-slow-in-cold-weather'
+import { automaticGateFrozenShut } from './posts/automatic-gate-frozen-shut'
+import { waterInGateControlBox } from './posts/water-in-gate-control-box'
+
+import { gateAccessForDeliveryDrivers } from './posts/gate-access-for-delivery-drivers'
+import { gateOpenerNoisesWhatTheyMean } from './posts/gate-opener-noises-what-they-mean'
+import { howLongDoesAGateOpenerLast } from './posts/how-long-does-a-gate-opener-last'
+import { ul325GateSafetyRequirements } from './posts/ul-325-gate-safety-requirements'
+import { whatAGateRepairWarrantyCovers } from './posts/what-a-gate-repair-warranty-covers'
+import { leavingAnAutomaticGateWhileAway } from './posts/leaving-an-automatic-gate-while-away'
+import { gateOpenerSurgeProtection } from './posts/gate-opener-surge-protection'
+import { gateHingesRollersWinterLubrication } from './posts/gate-hinges-rollers-winter-lubrication'
+import { whenToReplaceAnAutomaticGate } from './posts/when-to-replace-an-automatic-gate'
+import { drivewayGateWidthAndClearance } from './posts/driveway-gate-width-and-clearance'
+
 export type { BlogPost, BlogBlock, BlogCategory } from './types'
 
 /** Every post, in any status. Add new posts here. */
@@ -34,6 +49,19 @@ export const allPosts: BlogPost[] = [
   solarGateOpenerWinter,
   gateRepairMisdiagnosis,
   highTrafficGateOperator,
+  gateOpenerSlowInColdWeather,
+  automaticGateFrozenShut,
+  waterInGateControlBox,
+  gateAccessForDeliveryDrivers,
+  gateOpenerNoisesWhatTheyMean,
+  howLongDoesAGateOpenerLast,
+  ul325GateSafetyRequirements,
+  whatAGateRepairWarrantyCovers,
+  leavingAnAutomaticGateWhileAway,
+  gateOpenerSurgeProtection,
+  gateHingesRollersWinterLubrication,
+  whenToReplaceAnAutomaticGate,
+  drivewayGateWidthAndClearance,
 ]
 
 export const CATEGORY_LABEL: Record<BlogCategory, string> = {
