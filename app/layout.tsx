@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Space_Grotesk, Inter } from 'next/font/google'
+import localFont from 'next/font/local'
 import { business } from '@/content/business'
 import { cdnOrigin } from '@/lib/cdn'
 import { SiteHeader } from '@/components/layout/site-header'
@@ -11,8 +11,23 @@ import { Analytics, AnalyticsNoScript } from '@/components/analytics'
 import { organizationSchema } from '@/lib/schema'
 import './globals.css'
 
-// Self-hosted at build time — no runtime request to Google, no render-blocking
-// stylesheet, and `display: swap` so text is never invisible while fonts load.
+// Self-hosted from app/fonts — no request to Google at runtime OR at build
+// time, no render-blocking stylesheet, and `display: swap` so text is never
+// invisible while fonts load.
+//
+// ── WHY THESE ARE LOCAL FILES, NOT THE GOOGLE LOADER ────────────────────────
+// The Google loader downloads the font CSS from fonts.googleapis.com during
+// `next build`. On 3 Dec 2026 that fetch failed on Netlify and took the whole
+// deploy with it: the loader's regex matched nothing and it threw
+// `TypeError: Cannot read properties of null (reading '1')` out of
+// @next/font/dist/google/loader.js:122. The build died in 35 seconds and
+// production served a stale sitemap for a day. Every build was one Google
+// hiccup away from that.
+//
+// These are the same two files the loader was fetching: the latin variable
+// woff2 for each family, 70KB for both, committed to the repo. One file per
+// family covers every weight, so there is nothing to keep in sync when a
+// weight is added.
 //
 // ── WHY preload IS OFF ──────────────────────────────────────────────────────
 // next/font preloads by default, which emitted two <link rel=preload> at High
@@ -28,19 +43,20 @@ import './globals.css'
 //
 // The typography is unchanged. The webfont simply arrives a little later on a
 // cold load, after the image the page is judged on.
-const display = Space_Grotesk({
-  subsets: ['latin'],
+const display = localFont({
+  src: './fonts/space-grotesk-latin-var.woff2',
   display: 'swap',
   preload: false,
   variable: '--font-display-loaded',
-  weight: ['500', '600', '700'],
+  weight: '300 700',
 })
 
-const sans = Inter({
-  subsets: ['latin'],
+const sans = localFont({
+  src: './fonts/inter-latin-var.woff2',
   display: 'swap',
   preload: false,
   variable: '--font-sans-loaded',
+  weight: '100 900',
 })
 
 export const metadata: Metadata = {
