@@ -195,6 +195,21 @@ export const business = {
   } as Fact<{ street: string; city: string; region: string; postalCode: string }>,
 
   /**
+   * The named human the repair guides are published under.
+   *
+   * Google and the AI answer engines both weight a named author carrying a
+   * trade credential over a company byline, and the organisation stays the
+   * publisher either way. Unconfirmed until the client names someone:
+   * inventing a technician and a job title is the same offence as inventing a
+   * review count, and on a trade site it is the one that gets noticed.
+   */
+  author: {
+    confirmed: false,
+    value: { name: '', role: '' },
+    note: 'Name + job title of whoever the blog guides are published under, e.g. "Owner" or "Lead Gate Technician". Unlocks Person author schema and a real byline.',
+  } as Fact<{ name: string; role: string }>,
+
+  /**
    * Typical arrival window.
    *
    * Emptied 6 Aug 2026: the client's brief removes the "30–60 minute arrival"

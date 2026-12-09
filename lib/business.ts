@@ -26,6 +26,7 @@ export function pendingFacts(): { key: string; note: string }[] {
     ['warrantyTerm', business.warrantyTerm],
     ['backgroundChecked', business.backgroundChecked],
     ['address', business.address],
+    ['author', business.author],
     ['responseBand', business.responseBand],
     ['authorizedDealer', business.authorizedDealer],
   ]

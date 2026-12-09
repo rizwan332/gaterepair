@@ -220,7 +220,10 @@ function FooterCol({ title, children }: { title: string; children: React.ReactNo
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <li>
-      <Link href={href} className="text-ink-300 transition-colors hover:text-white">
+      {/* Padded to a ~28px row rather than the 17px the bare text gave. The
+          ten city links at the end of this footer were the tightest tap
+          targets on the site; `block` also widens each one to the column. */}
+      <Link href={href} className="block py-1 text-ink-300 transition-colors hover:text-white">
         {children}
       </Link>
     </li>

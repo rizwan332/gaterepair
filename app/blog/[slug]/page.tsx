@@ -15,6 +15,7 @@ import { serviceBySlug } from '@/content/services'
 import { brandBySlug } from '@/content/brands'
 import { symptomBySlug, symptomPath } from '@/content/symptoms'
 import { media } from '@/content/media-manifest'
+import { fact } from '@/lib/business'
 import { openGraphFor, INDEXABLE_ROBOTS, HELD_BACK_ROBOTS } from '@/lib/seo'
 import { breadcrumbSchema, faqSchema } from '@/lib/schema'
 import { Button } from '@/components/ui/button'
@@ -81,6 +82,12 @@ export default async function BlogPostPage({ params }: Params) {
 
   const more = visiblePosts.filter((p) => p.slug !== post.slug).slice(0, 3)
 
+  // null until the client names someone; the byline and schema both fall back
+  // to the organisation rather than inventing a person. A confirmed entry with
+  // a blank name counts as absent, so a half-filled config cannot ship "By ,".
+  const confirmedAuthor = fact(business.author)
+  const author = confirmedAuthor?.name ? confirmedAuthor : null
+
   const breadcrumbs = [
     { name: 'Home', url: '/' },
     { name: 'Gate Repair Guides', url: '/blog' },
@@ -99,7 +106,14 @@ export default async function BlogPostPage({ params }: Params) {
     ...(post.updatedAt || post.publishedAt ? { dateModified: post.updatedAt ?? post.publishedAt } : {}),
     ...(image ? { image: `${BASE}${image.src}` } : {}),
     articleSection: CATEGORY_LABEL[post.category],
-    author: { '@id': `${BASE}/#business` },
+    author: author
+      ? {
+          '@type': 'Person',
+          name: author.name,
+          ...(author.role ? { jobTitle: author.role } : {}),
+          worksFor: { '@id': `${BASE}/#business` },
+        }
+      : { '@id': `${BASE}/#business` },
     publisher: { '@id': `${BASE}/#business` },
     about: services.map((s) => ({ '@type': 'Service', name: s.name, url: `${BASE}/services/${s.slug}` })),
   }
@@ -135,7 +149,7 @@ export default async function BlogPostPage({ params }: Params) {
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-ink-200">{post.intro}</p>
             <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-400">
-              <span>By {business.name}</span>
+              <span>By {author ? [author.name, author.role].filter(Boolean).join(', ') : business.name}</span>
               <span aria-hidden>·</span>
               <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
               {post.updatedAt && post.updatedAt !== post.publishedAt && (
