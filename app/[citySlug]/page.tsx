@@ -533,7 +533,7 @@ export default async function CityPage({ params }: { params: Promise<{ citySlug:
                     {b.name} gate repair
                   </Link>
                   {jobBrands.has(b.name.toLowerCase()) && (
-                    <span className="rounded bg-gold-100 px-2 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-wide text-gold-700">
+                    <span className="rounded bg-gold-100 px-2 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-wide text-gold-800">
                       Our job here
                     </span>
                   )}
