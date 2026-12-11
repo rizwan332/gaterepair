@@ -30,7 +30,7 @@ export function ServicesGrid() {
         <Reveal>
           <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
-              <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-gold-800">What we fix</p>
+              <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-gold-600">What we fix</p>
               {/* The symptom-first line was the whole point of this section and
                   is kept, but as the sub-head — the H2 now names what is being
                   repaired, which is what the section is actually about and what

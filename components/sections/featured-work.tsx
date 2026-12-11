@@ -22,7 +22,7 @@ export function FeaturedWork() {
         <Reveal>
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
-              <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-gold-800">
+              <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-gold-600">
                 Recent work
               </p>
               <h2 className="font-display text-3xl font-bold text-ink-950 sm:text-4xl">

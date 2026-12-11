@@ -38,13 +38,6 @@
   --color-gold-500: #f5b32a;
   --color-gold-600: #d99a15;
   --color-gold-700: #b47c10;
-  /* The only gold dark enough for small text on a light section. gold-600 on
-     ink-50 is 2.29:1 against the 4.5:1 AA requirement, and gold-700 is 3.36:1
-     — both fail. This clears 4.68:1 on the worst light background in the
-     palette (ink-100) and 5.48:1 on white. Kickers and chip labels use it;
-     icons, borders, underlines and anything on a dark surface keep the
-     brighter golds, which is where the brand actually reads. */
-  --color-gold-800: #8a620d;
 
   /* Cool light tints. The client's note on the homepage was "too dark, put more
      light" — the fix is not lifting the near-black, it is giving light sections

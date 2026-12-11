@@ -46,7 +46,7 @@ export default function ServiceAreasPage() {
           the space a full photographic PageHero would otherwise take. */}
       <section className="border-b border-ink-100 bg-gradient-to-b from-sky-50 via-white to-white">
         <div className="container-page py-12 md:py-16">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-gold-800">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-gold-600">
             Service areas
           </p>
           <h1 className="max-w-4xl font-display text-4xl font-bold leading-[1.05] text-ink-950 sm:text-5xl lg:text-6xl">

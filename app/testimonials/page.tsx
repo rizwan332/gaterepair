@@ -47,7 +47,7 @@ export default function TestimonialsPage() {
     <>
       <section className="border-b border-ink-100 bg-gradient-to-b from-sky-50 via-white to-white">
         <div className="container-page py-12 md:py-16">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-gold-800">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-gold-600">
             Testimonials
           </p>
           <h1 className="max-w-4xl font-display text-4xl font-bold leading-[1.05] text-ink-950 sm:text-5xl lg:text-6xl">
@@ -106,7 +106,7 @@ export default function TestimonialsPage() {
             <div className="mb-10 grid items-center gap-8 lg:grid-cols-[1.5fr_1fr]">
               <TestimonialCard testimonial={featured} featured />
               <div>
-                <p className="text-sm font-semibold uppercase tracking-wider text-gold-800">
+                <p className="text-sm font-semibold uppercase tracking-wider text-gold-600">
                   Most recent
                 </p>
                 <h2 className="mt-3 font-display text-2xl font-bold text-ink-950 sm:text-3xl">
