@@ -45,7 +45,7 @@ export function CaseStudies({
         <Reveal>
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
-              <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-gold-600">
+              <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-gold-800">
                 {eyebrow}
               </p>
               <h2 className="font-display text-3xl font-bold text-ink-950 sm:text-4xl">{title}</h2>
@@ -125,7 +125,7 @@ export function CaseStudies({
                           the unverified library projects have no city and show
                           none. */}
                       {project.verified && project.city && (
-                        <span className="inline-flex items-center gap-1 rounded-md bg-gold-100 px-2 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-wide text-gold-700">
+                        <span className="inline-flex items-center gap-1 rounded-md bg-gold-100 px-2 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-wide text-gold-800">
                           <MapPin className="size-3" aria-hidden />
                           {project.city.replace(/, Texas$/, ', TX')}
                         </span>

@@ -93,7 +93,7 @@ export function TestimonialCarousel({
           <div className="max-w-3xl">
             <p
               className={`mb-3 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider ${
-                dark ? 'text-gold-400' : 'text-gold-600'
+                dark ? 'text-gold-400' : 'text-gold-800'
               }`}
             >
               <ShieldCheck className="size-4" aria-hidden />

@@ -46,7 +46,11 @@ export function JobVideos({
     >
       <div className="container-page">
         <div className="mb-8 max-w-2xl">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-gold-600">
+          <p
+            className={`mb-3 text-sm font-semibold uppercase tracking-wider ${
+              dark ? 'text-gold-400' : 'text-gold-800'
+            }`}
+          >
             On video
           </p>
           <h2

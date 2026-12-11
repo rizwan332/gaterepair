@@ -30,7 +30,7 @@ export function BrandsGrid() {
       <div className="container-page">
         <Reveal>
           <div className="mb-10 max-w-2xl">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-gold-600">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-gold-800">
               Operators we repair
             </p>
             {/* The old headline — "We Fix the Operators Nobody Else Wants to

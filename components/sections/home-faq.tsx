@@ -60,7 +60,7 @@ export function HomeFaq() {
     <section className="section bg-ink-50">
       <div className="container-page">
         <div className="mb-10 max-w-2xl">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-gold-600">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-gold-800">
             Before you call
           </p>
           <h2 className="font-display text-3xl font-bold text-ink-950 sm:text-4xl">

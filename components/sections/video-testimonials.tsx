@@ -159,7 +159,7 @@ export function VideoTestimonials({
       <div className="container-page">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-gold-600">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-gold-800">
               {eyebrow}
             </p>
             <h2 className="font-display text-3xl font-bold text-ink-950 sm:text-4xl">{title}</h2>
