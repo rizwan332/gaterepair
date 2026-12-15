@@ -126,9 +126,14 @@ export function SiteFooter() {
                 highest-intent page on the site and had no internal links
                 anywhere before this. */}
             <FooterLink href="/emergency">24/7 Emergency Repair</FooterLink>
+            {/* `name`, not `navLabel`. The footer is on all 1,608 pages, so this
+                is the site's largest block of internal anchor text, and it was
+                spending it on "Automatic Gates" while the page it points at
+                needs to own "automatic gate repair". The nav keeps navLabel:
+                the menu is space-constrained and reads better short. */}
             {services.slice(0, PER_COLUMN - 1).map((s) => (
               <FooterLink key={s.slug} href={`/services/${s.slug}`}>
-                {s.navLabel}
+                {s.name}
               </FooterLink>
             ))}
             <FooterMore href="/services">All services</FooterMore>
