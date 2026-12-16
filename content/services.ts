@@ -127,13 +127,17 @@ export const services: Service[] = [
     // page instead of /emergency, the page built to win "emergency gate repair".
     legacyPath: null,
     name: 'Emergency Gate Repair',
-    seoTitle: 'After-Hours Gate Faults: What Breaks and What to Do',
+    // Named the fault rather than the service, so the words people search for
+    // appeared nowhere on the page. On "emergency gate repair" (573
+    // impressions) a repair-video page ranks at 18.9 and this page does not
+    // rank at all. The phrase leads now; the after-hours angle follows it.
+    seoTitle: 'Emergency Gate Repair DFW | After-Hours Faults, 24/7',
     mediaCategory: 'emergency-gate-repair',
     navLabel: 'Emergency Repair',
     cardLine: 'Gate stuck open or shut — day or night',
     // Re-angled away from "24/7 Emergency Gate Repair in Dallas–Fort Worth",
     // which was the same claim /emergency makes in the same words.
-    headline: 'What Fails on a Gate Out of Hours — and What to Do First',
+    headline: 'Emergency Gate Repair: What Fails Out of Hours, and What to Do First',
     intro:
       'A gate stuck open is a security problem. A gate stuck closed is an access problem, and if it is a business ' +
       'entrance it is a revenue problem. We answer the phone around the clock and we do not treat "today" as a ' +
@@ -177,17 +181,24 @@ export const services: Service[] = [
     mediaCategory: 'automatic-gate-repair',
     navLabel: 'Automatic Gates',
     cardLine: 'Automatic and driveway gates that will not open or close',
-    // Was 'Automatic Gate Repair in Dallas–Fort Worth', identical to the
-    // homepage H1 — the two pages were competing for the same head term and the
-    // homepage should win it. This differentiates on intent instead of phrase:
-    // the homepage answers "who fixes gates near me", this page answers "what
-    // is actually wrong with mine", which is what the symptom table below it
-    // delivers and the homepage does not.
-    // Driveway gates are the bulk of residential automatic gate work, and
-    // "driveway gate repair" is the homeowner's phrase for this same page. The
-    // title carries both rather than spawning a near-duplicate driveway page.
-    seoTitle: 'Automatic & Driveway Gate Repair | Dallas–Fort Worth',
-    headline: 'Automatic & Driveway Gate Repair: What Fails, and What It Costs to Fix',
+    // The phrase was taken out of the title and H1 in the belief that it was
+    // competing with the homepage, which carries the same head term, and that
+    // the homepage should win it. Measured 15 Dec 2026, over the 28 days to
+    // 14 Dec, that is not what happened: on "automatic gate repair" (2,199
+    // impressions) the homepage does not rank at all and neither does this
+    // page. Google gave the term to city pages instead — Arlington at 28.9,
+    // Fort Worth at 37.8, Dallas at 34.4 — which earned nothing between them,
+    // because the page that should answer the search never says the words.
+    //
+    // So the phrase comes back, and the intent differentiation stays where it
+    // belongs: in the half of the line after the colon. The homepage answers
+    // "who fixes gates near me"; this one answers "what is actually wrong with
+    // mine", which the symptom table below delivers and the homepage does not.
+    // Driveway gates are the bulk of residential automatic gate work and
+    // "driveway gate repair" is the homeowner's phrase for this same page, so
+    // the title keeps it rather than spawning a near-duplicate driveway page.
+    seoTitle: 'Automatic Gate Repair | Driveway Gates, Dallas–Fort Worth',
+    headline: 'Automatic Gate Repair: What Fails on a Driveway Gate, and What It Costs',
     intro:
       'Automatic gates fail in a small number of predictable ways, and most of them are cheaper to fix than people ' +
       'expect. We repair residential driveway gates and automatic gates across Dallas–Fort Worth, and we diagnose ' +
