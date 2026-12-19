@@ -7,6 +7,7 @@ import { EventModel } from '@/models/Event'
 import { classifyLead } from '@/lib/lead-source'
 import { identifyPage } from '@/lib/page-type'
 import { visitorContext, contextFields } from '@/lib/visitor-context'
+import { rateLimited } from '@/lib/rate-limit'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -51,27 +52,7 @@ const leadSchema = z.object({
   company: z.string().max(200).optional(),
 })
 
-// Crude in-memory limiter. Enough to stop a script hammering the endpoint;
-// swap for a shared store if the site ever runs multi-instance.
-const recent = new Map<string, number[]>()
-const WINDOW_MS = 60_000
-const MAX_PER_WINDOW = 5
-
-function rateLimited(ip: string): boolean {
-  const now = Date.now()
-  const hits = (recent.get(ip) ?? []).filter((t) => now - t < WINDOW_MS)
-  hits.push(now)
-  recent.set(ip, hits)
-  return hits.length > MAX_PER_WINDOW
-}
-
 export async function POST(request: Request) {
-  const ip = visitorContext(request).ip ?? 'unknown'
-
-  if (rateLimited(ip)) {
-    return NextResponse.json({ ok: false, error: 'Too many requests' }, { status: 429 })
-  }
-
   let payload: unknown
   try {
     payload = await request.json()
@@ -92,6 +73,24 @@ export async function POST(request: Request) {
 
   // Bot filled the honeypot. Return success so it does not learn anything.
   if (company) return NextResponse.json({ ok: true })
+
+  // Rate-limit the caller, not the host.
+  //
+  // Every request reaches this function from Netlify's us-east-1 proxy, so the
+  // address is the same for everyone: checked 19 Dec 2026, every IP stored
+  // against a lead resolves to AMAZON-IAD, and one of them appears against
+  // seven different Texas cities in a single day. Keying the limiter on that
+  // address made this one global bucket — five form submissions a minute across
+  // the whole site, and the sixth real lead got a 429 with nothing logged. The
+  // phone number is the one per-person value in the payload, so a repeat
+  // submitter is still limited and two customers are never one bucket.
+  //
+  // Checked after validation rather than before it: an unparseable or invalid
+  // body is already cheap to reject, and 429ing a genuine emergency call-out is
+  // by far the more expensive mistake.
+  if (rateLimited(`${visitor.ip ?? 'no-ip'}|${lead.phone}`)) {
+    return NextResponse.json({ ok: false, error: 'Too many requests' }, { status: 429 })
+  }
 
   // Storing and notifying are INDEPENDENT, and both are attempted.
   //

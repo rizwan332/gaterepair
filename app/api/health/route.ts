@@ -98,10 +98,47 @@ async function checkBrevo() {
   return result
 }
 
-export async function GET() {
+/**
+ * Which header actually carries the visitor's IP on this host.
+ *
+ * Every IP stored against a lead resolves to AMAZON-IAD — Netlify runs these
+ * functions in us-east-1, and one address appears against seven different Texas
+ * cities in a single day (checked 19 Dec 2026). So the real client address is
+ * not reaching the function and x-forwarded-for is carrying an internal hop.
+ * The location column is unaffected: that comes from x-nf-geo, which Netlify
+ * resolves against the true client at the edge.
+ *
+ * This reports which candidate headers arrive so the fix is made against
+ * evidence rather than guessed. Values are masked to the last octet — enough to
+ * tell a datacentre range from a consumer one, not enough to identify a caller.
+ */
+function clientIpHeaders(request: Request) {
+  const names = [
+    'x-nf-client-connection-ip',
+    'x-forwarded-for',
+    'client-ip',
+    'true-client-ip',
+    'x-real-ip',
+    'cf-connecting-ip',
+  ]
+  const seen: Record<string, string> = {}
+  for (const name of names) {
+    const raw = request.headers.get(name)
+    if (raw) {
+      seen[name] = raw
+        .split(',')
+        .map((part) => part.trim().replace(/[.:][^.:]+$/, (m) => `${m[0]}x`))
+        .join(', ')
+    }
+  }
+  return seen
+}
+
+export async function GET(request: Request) {
   const checks: Record<string, unknown> = {
     mongodb: { configured: Boolean(process.env.MONGODB_URI), reachable: false as boolean | string },
     brevo: await checkBrevo(),
+    clientIp: clientIpHeaders(request),
   }
 
   if (process.env.MONGODB_URI) {
