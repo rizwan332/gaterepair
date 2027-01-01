@@ -92,6 +92,33 @@
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
+# ---------------------------------------------------------------------------
+# /local-gate-repair — Google Ads landing page, static HTML (1 Jan 2027)
+#
+# Hand-built page at public/local-gate-repair.html with its images and videos
+# under public/lp/. NOT generated — unlike /dfw-gate-repair it does not come
+# from the site's content modules, so a change to content/ will not reach it.
+# Served exactly like the two above.
+# ---------------------------------------------------------------------------
+
+[[redirects]]
+  from = "/local-gate-repair"
+  to = "/local-gate-repair.html"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/local-gate-repair"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# The page's own images and videos. Fingerprint-free filenames, so a year is
+# too long — a month, and a renamed file if one ever has to be replaced fast.
+[[headers]]
+  for = "/lp/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
 # Google Ads destination: never let an intermediary serve a stale copy.
 [[headers]]
   for = "/samedaygaterepair"
