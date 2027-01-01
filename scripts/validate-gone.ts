@@ -46,6 +46,11 @@ const live: string[] = [
   '/samedaygaterepair.html',
   '/dfw-gate-repair',
   '/dfw-gate-repair.html',
+  '/local-gate-repair',
+  '/local-gate-repair.html',
+  // The landing page's own images and videos, which are not under any of the
+  // asset prefixes the matcher already skips.
+  '/lp/file01.webp',
   // The sitemap index and its sections. A nested `sitemap.xml` is one of the
   // WordPress crawl-trap shapes the 410 patterns catch, so our own must be
   // proven safe rather than assumed.

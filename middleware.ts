@@ -103,7 +103,14 @@ const LIVE_SEGMENTS = new Set([
 ])
 
 /** Served as a real page: a static HTML Ads destination, not a WordPress leftover. */
-const KEEP_EXACT = new Set(['/samedaygaterepair', '/samedaygaterepair.html', '/dfw-gate-repair', '/dfw-gate-repair.html'])
+const KEEP_EXACT = new Set([
+  '/samedaygaterepair',
+  '/samedaygaterepair.html',
+  '/dfw-gate-repair',
+  '/dfw-gate-repair.html',
+  '/local-gate-repair',
+  '/local-gate-repair.html',
+])
 
 /** City pages are /gate-repair-<city>-tx (and brand × city under them) and are all live. */
 const isCityPath = (path: string) => /^\/gate-repair-[a-z0-9-]+-tx(\/[a-z0-9-]+)?$/.test(path)
@@ -168,5 +175,7 @@ export function middleware(request: NextRequest) {
  * .html (the traps end in .html, real assets do not).
  */
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|images/|videos/|brand/|logos/|favicon|icon|apple-icon|opengraph-image).*)'],
+  matcher: [
+    '/((?!_next/static|_next/image|images/|videos/|lp/|brand/|logos/|favicon|icon|apple-icon|opengraph-image).*)',
+  ],
 }
